@@ -606,9 +606,9 @@ mozlog==8.0.0 \
     #   mozprofile
     #   mozrunner
     #   mozversion
-mozprocess==1.4.0 \
-    --hash=sha256:6dbb6ebb5e01d6bdf1b24202719ad298331885aee088375e7e4372cdf9d5bb98 \
-    --hash=sha256:9a3b218dab0f1277275be7d89d673cd55b062519043a88a1a1a77eacefdfdf5e
+mozprocess==1.4.1 \
+    --hash=sha256:7e0ccfa9d4881baa33dd99cac2eed0076aca6052a311f3eec9890553320f5da1 \
+    --hash=sha256:d62b2f51bbf6cabaed0f1d6aff8a58e88cdcbb9ffc3145002e3be17ac4c87bc7
     # via
     #   -r base.in
     #   mozrunner

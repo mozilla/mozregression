@@ -630,8 +630,9 @@ mozinstall==2.1.0 \
     --hash=sha256:40f18e0c4ef84e2d75cccda53c01c00214a3ef5e4cf5519dba5a926f131bcb0f \
     --hash=sha256:8abc26e37b1976eb3d815ee2a42bb6bbb10926e16620eabb6f8f1ed764b0c0fe
     # via -r base.in
-mozlog==8.0.0 \
-    --hash=sha256:26e5e9586afe2d6359a3d75aa6ea25aa2904d0062d0a158418682e44458d98e9
+mozlog==9.0.1 \
+    --hash=sha256:93672d717756fef74c20f0824d065ce2ab2e6b4283ad02efb574e1b49c3b55b8 \
+    --hash=sha256:f5a916d7b511af4352aee2b1770846d975b682d339792b31ebdb89f7ce2c2ee5
     # via
     #   -r base.in
     #   mozdevice

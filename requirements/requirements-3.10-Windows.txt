@@ -651,8 +651,9 @@ mozprocess==1.4.0 \
     # via
     #   -r base.in
     #   mozrunner
-mozprofile==3.0.0 \
-    --hash=sha256:af661290cc91b15b6a6943d2bf5a2b0f708bc9e0289a8e0bf1da7593eaaab6d0
+mozprofile==3.1.0 \
+    --hash=sha256:2785e1aecc7a49407d69c4215f642be1f9ca079d405717c976f464e7c59af9ee \
+    --hash=sha256:a2bd0d109095caa7956109d03217042db1276bb707eb2b81bf2d30389c5ab052
     # via
     #   -r base.in
     #   mozrunner

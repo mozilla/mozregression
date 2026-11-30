@@ -625,9 +625,9 @@ mozterm==1.0.0 \
     --hash=sha256:b1e91acec188de07c704dbb7b0100a7be5c1e06567b3beb67f6ea11d00a483a4 \
     --hash=sha256:f5eafa25c23d391e2a2bb1dd45ee928fc9e3c811977a3856b5a5a0778011053c
     # via mozlog
-mozversion==2.4.0 \
-    --hash=sha256:5b11ceb280c519cd92f450b91a750ae8b7f7c8258f6e93c7e520592d85ffbf07 \
-    --hash=sha256:d9a0b997ff48a979f694af9e6fd3fb819f411e8199045a0b362d6ba112cb5676
+mozversion==2.5.0 \
+    --hash=sha256:2bfc481edd9d66a6ddac07976e9ad72ae8a9fcc5e5a62cf6284548dc297c93f0 \
+    --hash=sha256:6809621e05b00bbbc5af59ecf93b72e4f0dc96844e7f33c4570063f86565e4e4
     # via -r base.in
 multidict==6.7.1 \
     --hash=sha256:026d264228bcd637d4e060844e39cdc60f86c479e463d49075dedc21b18fbbe0 \

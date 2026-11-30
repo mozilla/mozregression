@@ -649,9 +649,9 @@ mozprofile==3.0.0 \
     # via
     #   -r base.in
     #   mozrunner
-mozrunner==8.4.0 \
-    --hash=sha256:06aa9b809a4853b7ad4fdd0b90c707352532e06ecc047ea2ff5541bc93debcdc \
-    --hash=sha256:fa5fc6edfc501ebf2dd0faf24934a626e2e0f67abb26d4878651fea54275b14f
+mozrunner==8.5.1 \
+    --hash=sha256:4f5510a1a539ae893bb1fa1b4bd5c701ef5c5896dbc898e0e638aca68fd5cf58 \
+    --hash=sha256:f7664ece37d6e1f4f5f51288c7225e7bb93b426764df8143732bb55b1320df94
     # via -r base.in
 mozterm==1.0.0 \
     --hash=sha256:b1e91acec188de07c704dbb7b0100a7be5c1e06567b3beb67f6ea11d00a483a4 \

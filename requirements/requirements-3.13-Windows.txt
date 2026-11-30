@@ -627,9 +627,9 @@ mozinfo==1.2.3 \
     #   mozinstall
     #   mozprocess
     #   mozrunner
-mozinstall==2.1.0 \
-    --hash=sha256:40f18e0c4ef84e2d75cccda53c01c00214a3ef5e4cf5519dba5a926f131bcb0f \
-    --hash=sha256:8abc26e37b1976eb3d815ee2a42bb6bbb10926e16620eabb6f8f1ed764b0c0fe
+mozinstall==2.2.0 \
+    --hash=sha256:32536683fd297b767c333a890214d7c58a78ca0d1a13c35251f0ad22025b0b8c \
+    --hash=sha256:b9bd7a2842d440db3b688d58b9c9b43cb862ef2ed30c4819d1f0d3548eb2cba7
     # via -r base.in
 mozlog==8.0.0 \
     --hash=sha256:26e5e9586afe2d6359a3d75aa6ea25aa2904d0062d0a158418682e44458d98e9

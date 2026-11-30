@@ -397,9 +397,9 @@ frozenlist==1.8.0 \
     # via
     #   aiohttp
     #   aiosignal
-glean-parser==14.5.2 \
-    --hash=sha256:3ac165304160b720648e850ae1f06bd9dd1280a416aa10d5997aae31a657e11a \
-    --hash=sha256:ec466d151618938efb03f17c16caeb12666bd889c64562b8e34bcd2d95e072f7
+glean-parser==22.1.1 \
+    --hash=sha256:1d9299500e04f1e53ff619e13da20ebf04e7115edcd9218c5aaf3b995fdd225e \
+    --hash=sha256:95f14d1cc10ba70006a7dd779bcd1fc8b1adec0a8eb007f2d5bdba8d478147f9
     # via
     #   -r linters.in
     #   glean-sdk

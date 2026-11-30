@@ -602,9 +602,9 @@ mozdevice==4.2.0 \
     # via
     #   -r base.in
     #   mozrunner
-mozfile==3.0.0 \
-    --hash=sha256:3b0afcda2fa8b802ef657df80a56f21619008f61fcc14b756124028d7b7adf5c \
-    --hash=sha256:92ca1a786abbdf5e6a7aada62d3a4e28f441ef069c7623223add45268e53c789
+mozfile==3.1.0 \
+    --hash=sha256:0f37b0d18cac5b8f9fefa1c9abc44f0823c17c28eac71959a48cd48c92c58961 \
+    --hash=sha256:71d46ec45788dd18e52be49afe815913af1910cef0d7b047305fde4137edaf26
     # via
     #   -r base.in
     #   mozinfo

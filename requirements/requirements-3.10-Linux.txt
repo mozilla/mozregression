@@ -414,9 +414,9 @@ glean-sdk==60.3.0 ; sys_platform != "darwin" \
     --hash=sha256:bde0dda25cb7b41ded17605ab6f0e873b934cea007a17aa0cc1b0933327fbaf6 \
     --hash=sha256:e8015af3e22620442868822350296aed7bc5da8bb64fffac41227dd31e388faa
     # via -r base.in
-idna==3.19 \
-    --hash=sha256:5e0811a4383b21dc5838069f801c4fb62113b7447663d2530d2bd6e77b49bf15 \
-    --hash=sha256:815e7be7a7806d54abb586dc943addc79e8b2ee16915059658cbeff4b1b43bf4
+idna==3.21 \
+    --hash=sha256:13c8b14853c5c336eaab526f3390817e9c8fcd8fa175abdd1a7480a5c94f99cb \
+    --hash=sha256:387ab0bbea1ee7a196ea5b24eb007bad0242cc3127fe96713939942bc9e720d7
     # via
     #   requests
     #   yarl

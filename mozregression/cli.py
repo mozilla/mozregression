@@ -11,6 +11,7 @@ from __future__ import absolute_import, print_function
 import datetime
 import os
 import re
+import tempfile
 from argparse import SUPPRESS, Action, ArgumentParser
 
 import mozinfo
@@ -19,7 +20,7 @@ from mozlog.structuredlog import get_default_logger
 
 from mozregression import __version__
 from mozregression.branches import get_name
-from mozregression.config import DEFAULT_CONF_FNAME, get_config, write_config
+from mozregression.config import DEFAULT_CONF_FNAME, get_absolute_dir_path, get_config, write_config
 from mozregression.dates import is_date_or_datetime, parse_date, to_datetime
 from mozregression.errors import (
     DateFormatError,
@@ -388,6 +389,15 @@ def create_parser(defaults):
     )
 
     parser.add_argument(
+        "--temp-dir",
+        default=defaults["temp-dir"],
+        help=(
+            "Directory for temporary files such as profile clones and"
+            " unpacked builds. Defaults to the system temp directory."
+        ),
+    )
+
+    parser.add_argument(
         "--persist-size-limit",
         type=float,
         default=defaults["persist-size-limit"],
@@ -606,22 +616,25 @@ class Configuration(object):
         except DateFormatError:
             try:
                 repo = self.options.repo
-                if get_name(repo) == "mozilla-release" or (
+                app_name = self.fetch_config.app_name
+                if app_name == "thunderbird":
+                    release_repo, beta_repo = "comm-release", "comm-beta"
+                else:
+                    release_repo, beta_repo = "mozilla-release", "mozilla-beta"
+                if get_name(repo) == release_repo or (
                     not repo and re.match(r"^\d+\.\d(\.\d)?$", value)
                 ):
-                    new_value = tag_of_release(value)
+                    new_value = tag_of_release(value, app_name)
                     if not repo:
-                        self.logger.info("Assuming repo mozilla-release")
-                        self.fetch_config.set_repo("mozilla-release")
+                        self.logger.info("Assuming repo %s" % release_repo)
+                        self.fetch_config.set_repo(release_repo)
                     self.logger.info("Using tag %s for release %s" % (new_value, value))
                     value = new_value
-                elif get_name(repo) == "mozilla-beta" or (
-                    not repo and re.match(r"^\d+\.0b\d+$", value)
-                ):
-                    new_value = tag_of_beta(value)
+                elif get_name(repo) == beta_repo or (not repo and re.match(r"^\d+\.0b\d+$", value)):
+                    new_value = tag_of_beta(value, app_name)
                     if not repo:
-                        self.logger.info("Assuming repo mozilla-beta")
-                        self.fetch_config.set_repo("mozilla-beta")
+                        self.logger.info("Assuming repo %s" % beta_repo)
+                        self.fetch_config.set_repo(beta_repo)
                     self.logger.info("Using tag %s for release %s" % (new_value, value))
                     value = new_value
                 else:
@@ -664,6 +677,8 @@ class Configuration(object):
                 raise MozRegressionError("--prompt can not be used together with --command.")
             if options.launch:
                 raise MozRegressionError("--prompt can not be used together with --launch.")
+        if options.temp_dir:
+            tempfile.tempdir = get_absolute_dir_path(options.temp_dir)
 
         arch_options = {
             "firefox": [

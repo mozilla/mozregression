@@ -279,6 +279,14 @@ def test_launch(args, action, value):
         (["--launch=63.0b4", "--repo=m-b"], "mozilla-beta", "FIREFOX_63_0b4_RELEASE"),
         (["--launch=64", "--repo=m-b"], "mozilla-beta", "FIREFOX_RELEASE_64_BASE"),
         (["--launch=65.0b11"], "mozilla-beta", "FIREFOX_65_0b11_RELEASE"),
+        (["-n", "thunderbird", "--launch=156.0.1"], "comm-release", "THUNDERBIRD_156_0_1_RELEASE"),
+        (
+            ["-n", "thunderbird", "--launch=157", "--repo=comm-release"],
+            "comm-release",
+            "THUNDERBIRD_157_0_RELEASE",
+        ),
+        (["-n", "thunderbird", "--launch=157.0b3"], "comm-beta", "THUNDERBIRD_157_0b3_RELEASE"),
+        (["-n", "thunderbird", "--launch=157", "--repo=comm-beta"], "comm-beta", "BETA_157_BASE"),
     ],
 )
 def test_versions(args, repo, value):
@@ -389,3 +397,25 @@ def test_telemetry(enable_telemetry):
         config = do_cli(conf_file=f.name)
         assert config.enable_telemetry is enable_telemetry
         os.unlink(f.name)
+
+
+def test_temp_dir(tmp_path, monkeypatch):
+    monkeypatch.setattr(tempfile, "tempdir", None)
+    config = do_cli("--temp-dir", str(tmp_path))
+    assert config.options.temp_dir == str(tmp_path)
+    assert os.path.dirname(tempfile.mkdtemp()) == str(tmp_path)
+
+
+def test_temp_dir_from_conf(tmp_path, monkeypatch):
+    monkeypatch.setattr(tempfile, "tempdir", None)
+    conf = tmp_path / "mozregression.cfg"
+    conf.write_text("temp-dir = %s\n" % tmp_path)
+    do_cli(conf_file=str(conf))
+    assert tempfile.tempdir == str(tmp_path)
+
+
+def test_temp_dir_invalid(tmp_path, monkeypatch):
+    monkeypatch.setattr(tempfile, "tempdir", None)
+    with pytest.raises(errors.MozRegressionError, match="does not exist"):
+        do_cli("--temp-dir", str(tmp_path / "missing"))
+    assert tempfile.tempdir is None

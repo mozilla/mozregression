@@ -22,3 +22,7 @@ gui/htmlcov/
 gui/resources_rc.py
 env/
 mozregression/version.py
+
+docs/.sass-cache/
+docs/Gemfile.lock
+docs/_site/

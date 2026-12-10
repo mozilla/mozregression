@@ -3,6 +3,8 @@ import tempfile
 
 from configobj import ConfigObj
 from glean import Glean
+from PySide6.QtCore import Qt
+from PySide6.QtGui import QGuiApplication
 from PySide6.QtWidgets import QDialog, QMessageBox
 
 from mozregression.config import (
@@ -15,6 +17,12 @@ from mozregression.errors import MozRegressionError
 from mozregression.network import set_http_session
 from mozregui.log_report import log
 from mozregui.ui.global_prefs import Ui_GlobalPrefs
+
+THEMES = {
+    "auto": ("Automatic", Qt.ColorScheme.Unknown),
+    "light": ("Light", Qt.ColorScheme.Light),
+    "dark": ("Dark", Qt.ColorScheme.Dark),
+}
 
 
 def get_prefs():
@@ -34,6 +42,7 @@ def get_prefs():
     options["archive_base_url"] = settings["archive-base-url"]
     options["cmdargs"] = settings["cmdargs"]
     options["enable_telemetry"] = not settings.get("enable-telemetry") in ["no", "0", "false"]
+    options["theme"] = settings.get("theme", "auto")
 
     return options
 
@@ -53,6 +62,7 @@ def save_prefs(options):
             "background_downloads": "yes" if options["background_downloads"] else "no",
             "approx-policy": "auto" if options["approx_policy"] else "none",
             "enable-telemetry": "yes" if options["enable_telemetry"] else "no",
+            "theme": options["theme"],
         }
     )
     # only save base url in the file if it differs from the default.
@@ -88,6 +98,9 @@ def apply_prefs(options):
             log("%s, using the system temp dir" % exc, status_bar=False)
         else:
             tempfile.tempdir = abs_temp_dir
+    # unknown values fall back to following the system theme
+    scheme = THEMES.get(options.get("theme"), THEMES["auto"])[1]
+    QGuiApplication.styleHints().setColorScheme(scheme)
     # persist options have to be passed in the bisection, not handled here.
 
 
@@ -109,6 +122,9 @@ class ChangePrefsDialog(QDialog):
         self.ui.archive_base_url.setText(options["archive_base_url"])
         self.ui.advanced_options.setText("Show Advanced Options")
         self.ui.enable_telemetry.setChecked(options["enable_telemetry"])
+        for key, (label, _) in THEMES.items():
+            self.ui.theme.addItem(label, key)
+        self.ui.theme.setCurrentIndex(max(self.ui.theme.findData(options["theme"]), 0))
         self.toggle_visibility(False)
         self.ui.advanced_options.clicked.connect(self.toggle_adv_options)
 
@@ -155,6 +171,7 @@ class ChangePrefsDialog(QDialog):
         options["approx_policy"] = ui.approx.isChecked()
         options["archive_base_url"] = str(ui.archive_base_url.text())
         options["enable_telemetry"] = ui.enable_telemetry.isChecked()
+        options["theme"] = ui.theme.currentData()
 
         # if telemetry went from enabled to disabled, we will send a deletion
         # ping

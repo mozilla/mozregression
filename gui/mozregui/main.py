@@ -8,7 +8,7 @@ from mozregression.log import init_python_redirect_logger
 
 from .check_release import CheckRelease
 from .crash_reporter import CrashReporter
-from .global_prefs import set_default_prefs
+from .global_prefs import apply_prefs, get_prefs, set_default_prefs
 from .log_report import LogModel
 from .mainwindow import MainWindow
 
@@ -33,6 +33,7 @@ def main():
     app.setOrganizationDomain("mozilla.org")
     app.setApplicationName("mozregression-gui")
     set_default_prefs()
+    apply_prefs(get_prefs())
     # Create the main window and show it
     win = MainWindow()
     app.aboutToQuit.connect(win.bisect_runner.stop)

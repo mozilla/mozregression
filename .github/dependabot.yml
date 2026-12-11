@@ -1,9 +1,19 @@
 version: 2
+
 updates:
-- package-ecosystem: pip
-  directory: "/"
-  schedule:
-    interval: weekly
-  open-pull-requests-limit: 99
-  allow:
-    - dependency-type: all
+  - package-ecosystem: pip
+    directory: "/"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 10
+    allow:
+      - dependency-type: all
+    groups:
+      pyside:
+        patterns:
+          - "pyside6*"
+          - "shiboken6"
+      minor-and-patch:
+        update-types:
+          - minor
+          - patch

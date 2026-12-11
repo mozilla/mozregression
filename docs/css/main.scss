@@ -13,20 +13,46 @@ $base-line-height: 1.5;
 
 $spacing-unit:     30px;
 
-$text-color:       white;
-$background-color: #333333;
+$text-color:       var(--text-color);
+$background-color: var(--background-color);
+$surface-color:    var(--surface-color);
+$code-background:  var(--code-background);
 $brand-color:      #2a7ae2;
 
 $grey-color:       #828282;
-$grey-color-light: lighten($grey-color, 40%);
-$grey-color-dark:  darken($grey-color, 25%);
+$grey-color-light: #cfcfcf; // lighten($grey-color, 40%)
+$grey-color-dark:  #424242; // darken($grey-color, 25%)
 
-$yellow-color:     #FFCC00;
-$orange-color:     #F90;
+$yellow-color:     var(--link-color);
+$orange-color:     var(--accent-color);
 
 $on-small-device:  470px;
 $on-palm:          600px;
 $on-laptop:        800px;
+
+
+
+// Dark by default; follow the OS when it asks for light.
+:root {
+    color-scheme: light dark;
+    --text-color:       white;
+    --background-color: #333333;
+    --surface-color:    #444444;
+    --code-background:  #333333;
+    --link-color:       #FFCC00;
+    --accent-color:     #F90;
+}
+
+@media (prefers-color-scheme: light) {
+    :root {
+        --text-color:       #222222;
+        --background-color: #f4f4f4;
+        --surface-color:    #ffffff;
+        --code-background:  #eeeeee;
+        --link-color:       #9a5b00;
+        --accent-color:     #c25e00;
+    }
+}
 
 
 

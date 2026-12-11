@@ -31,6 +31,9 @@ unpacked builds) are created, e.g. if your system temp directory is too small.
 Setting the `TMPDIR` environment variable has the same effect, but it also
 changes the temp directory for any other program started from that shell.
 
+The GUI also reads `theme` (`auto`, `light` or `dark`; default `auto`, which
+follows the system setting). It can be changed in the GUI preferences dialog.
+
 ## Example
 
 {% highlight ini %}

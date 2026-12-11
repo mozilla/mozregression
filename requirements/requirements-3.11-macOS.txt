@@ -145,9 +145,9 @@ frozenlist @ https://files.pythonhosted.org/packages/34/7e/803dde33760128acd393a
     #   -r base.universal2.in
     #   aiohttp
     #   aiosignal
-glean-parser==17.3.0 \
-    --hash=sha256:84d975d40333e97d9f6e0ce0f22db4e1e3d8e088b2da678e34cc7ab3361f071d \
-    --hash=sha256:f70fb4496436068f81ef786029a1b369f61ae2f9327eeb2fa50335dba59ee214
+glean-parser==22.1.1 \
+    --hash=sha256:1d9299500e04f1e53ff619e13da20ebf04e7115edcd9218c5aaf3b995fdd225e \
+    --hash=sha256:95f14d1cc10ba70006a7dd779bcd1fc8b1adec0a8eb007f2d5bdba8d478147f9
     # via
     #   -r linters.in
     #   glean-sdk

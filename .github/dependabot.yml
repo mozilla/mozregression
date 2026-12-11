@@ -17,3 +17,6 @@ updates:
         update-types:
           - minor
           - patch
+        exclude-patterns:
+          - "pyside6*"
+          - "shiboken6"

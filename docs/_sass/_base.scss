@@ -88,7 +88,7 @@ a {
 }
 
 a.headerlink {
-    color: black;
+    color: $grey-color;
     text-decoration: none;
 }
 
@@ -114,8 +114,8 @@ blockquote {
  */
 pre,
 code {
-    background-color: #333;
-    color: #FFF;
+    background-color: $code-background;
+    color: $text-color;
     border-radius: 5px;
 }
 
@@ -138,7 +138,7 @@ pre {
  * Wrapper
  */
 .wrapper {
-    background-color: #444444;
+    background-color: $surface-color;
     -moz-border-radius: 15px;
     border-radius: 15px;
     max-width: -webkit-calc(800px - (#{$spacing-unit} * 2));

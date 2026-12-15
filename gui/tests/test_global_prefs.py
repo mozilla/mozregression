@@ -103,7 +103,7 @@ def test_apply_prefs_checks_temp_dir(tmp_path, monkeypatch):
     monkeypatch.setattr(tempfile, "tempdir", None)
     monkeypatch.setenv("HOME", str(tmp_path))
     monkeypatch.setenv("USERPROFILE", str(tmp_path))  # expanduser uses this on windows
-    prefs = {"http_timeout": 30.0, "temp_dir": "~"}
+    prefs = {"http_timeout": 30.0, "temp_dir": "~", "theme": "auto"}
 
     global_prefs.apply_prefs(prefs)
     assert tempfile.tempdir == str(tmp_path)
@@ -111,3 +111,25 @@ def test_apply_prefs_checks_temp_dir(tmp_path, monkeypatch):
     prefs["temp_dir"] = str(tmp_path / "missing")
     global_prefs.apply_prefs(prefs)
     assert tempfile.tempdir is None
+
+
+def test_theme_pref_is_saved_and_applied(write_default_conf, qtbot, mocker):
+    from PySide6.QtCore import Qt
+
+    write_default_conf("theme = dark\n")
+
+    pref_dialog = global_prefs.ChangePrefsDialog()
+    qtbot.add_widget(pref_dialog)
+    assert pref_dialog.ui.theme.currentData() == "dark"
+
+    pref_dialog.ui.theme.setCurrentIndex(pref_dialog.ui.theme.findData("light"))
+    pref_dialog.save_prefs()
+    prefs = global_prefs.get_prefs()
+    assert prefs["theme"] == "light"
+
+    style_hints = mocker.patch("mozregui.global_prefs.QGuiApplication.styleHints")
+    global_prefs.apply_prefs(prefs)
+    style_hints.return_value.setColorScheme.assert_called_once_with(Qt.ColorScheme.Light)
+
+    write_default_conf("theme = unknown\n")
+    assert global_prefs.get_prefs()["theme"] == "auto"

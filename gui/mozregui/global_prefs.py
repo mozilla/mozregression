@@ -19,6 +19,7 @@ from mozregression.network import set_http_session
 from mozregui.log_report import log
 from mozregui.ui.global_prefs import Ui_GlobalPrefs
 
+
 class Theme(Enum):
     """Name is the config key, value is (label, Qt color scheme)."""
 

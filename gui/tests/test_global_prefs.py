@@ -103,7 +103,7 @@ def test_apply_prefs_checks_temp_dir(tmp_path, monkeypatch):
     monkeypatch.setattr(tempfile, "tempdir", None)
     monkeypatch.setenv("HOME", str(tmp_path))
     monkeypatch.setenv("USERPROFILE", str(tmp_path))  # expanduser uses this on windows
-    prefs = {"http_timeout": 30.0, "temp_dir": "~"}
+    prefs = {"http_timeout": 30.0, "temp_dir": "~", "theme": "auto"}
 
     global_prefs.apply_prefs(prefs)
     assert tempfile.tempdir == str(tmp_path)
@@ -130,3 +130,6 @@ def test_theme_pref_is_saved_and_applied(write_default_conf, qtbot, mocker):
     style_hints = mocker.patch("mozregui.global_prefs.QGuiApplication.styleHints")
     global_prefs.apply_prefs(prefs)
     style_hints.return_value.setColorScheme.assert_called_once_with(Qt.ColorScheme.Light)
+
+    write_default_conf("theme = unknown\n")
+    assert global_prefs.get_prefs()["theme"] == "auto"

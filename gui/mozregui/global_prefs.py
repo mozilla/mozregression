@@ -1,5 +1,6 @@
 import os
 import tempfile
+from enum import Enum
 
 from configobj import ConfigObj
 from glean import Glean
@@ -18,11 +19,15 @@ from mozregression.network import set_http_session
 from mozregui.log_report import log
 from mozregui.ui.global_prefs import Ui_GlobalPrefs
 
-THEMES = {
-    "auto": ("Automatic", Qt.ColorScheme.Unknown),
-    "light": ("Light", Qt.ColorScheme.Light),
-    "dark": ("Dark", Qt.ColorScheme.Dark),
-}
+class Theme(Enum):
+    """Name is the config key, value is (label, Qt color scheme)."""
+
+    auto = ("Automatic", Qt.ColorScheme.Unknown)
+    light = ("Light", Qt.ColorScheme.Light)
+    dark = ("Dark", Qt.ColorScheme.Dark)
+
+    def __init__(self, label, scheme):
+        self.label, self.scheme = label, scheme
 
 
 def get_prefs():
@@ -42,7 +47,9 @@ def get_prefs():
     options["archive_base_url"] = settings["archive-base-url"]
     options["cmdargs"] = settings["cmdargs"]
     options["enable_telemetry"] = not settings.get("enable-telemetry") in ["no", "0", "false"]
-    options["theme"] = settings.get("theme", "auto")
+    theme = settings.get("theme", "auto")
+    # unknown values fall back to following the system theme
+    options["theme"] = theme if theme in Theme.__members__ else "auto"
 
     return options
 
@@ -98,9 +105,7 @@ def apply_prefs(options):
             log("%s, using the system temp dir" % exc, status_bar=False)
         else:
             tempfile.tempdir = abs_temp_dir
-    # unknown values fall back to following the system theme
-    scheme = THEMES.get(options.get("theme"), THEMES["auto"])[1]
-    QGuiApplication.styleHints().setColorScheme(scheme)
+    QGuiApplication.styleHints().setColorScheme(Theme[options["theme"]].scheme)
     # persist options have to be passed in the bisection, not handled here.
 
 
@@ -122,8 +127,8 @@ class ChangePrefsDialog(QDialog):
         self.ui.archive_base_url.setText(options["archive_base_url"])
         self.ui.advanced_options.setText("Show Advanced Options")
         self.ui.enable_telemetry.setChecked(options["enable_telemetry"])
-        for key, (label, _) in THEMES.items():
-            self.ui.theme.addItem(label, key)
+        for theme in Theme:
+            self.ui.theme.addItem(theme.label, theme.name)
         self.ui.theme.setCurrentIndex(max(self.ui.theme.findData(options["theme"]), 0))
         self.toggle_visibility(False)
         self.ui.advanced_options.clicked.connect(self.toggle_adv_options)
